@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Themis — the denial expert in every agent's queue</title>
+<meta name="description" content="Themis is an AI copilot for the Indian RCM teams who work US insurance denials. It explains every denial, recommends the fix and drafts the appeal for your agent to approve.">
+<style>
+:root{--ink:#16202e;--mute:#5d6b7e;--line:#e3e7ee;--brand:#3b4fd8;--soft:#f3f5ff}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{font:600 24px Georgia,serif}.logo span{color:var(--brand)}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.hero{padding:64px 0 48px}.hero h1{font:600 46px/1.15 Georgia,serif;margin:0 0 18px;max-width:780px}
+.hero p{font-size:20px;color:var(--mute);max-width:680px}
+.tag{display:inline-block;background:var(--soft);color:var(--brand);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:18px}
+section{padding:56px 0;border-top:1px solid var(--line)}h2{font:600 30px Georgia,serif;margin:0 0 24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.step b{display:block;margin-bottom:6px;font-size:18px}
+.step small{color:var(--brand);font-weight:700;letter-spacing:.5px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.fact{background:var(--soft);border-radius:14px;padding:22px}
+.fact strong{font:600 32px Georgia,serif;display:block}.fact a{color:var(--mute);font-size:13px}
+.box{background:var(--ink);color:#fff;border-radius:18px;padding:36px}.box h2{color:#fff}.box p{color:#c9d1de}
+ul.check{list-style:none;padding:0}ul.check li{padding-left:28px;position:relative;margin:8px 0}ul.check li:before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:700}
+footer{padding:32px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.steps,.facts{grid-template-columns:1fr}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">The<span>mis</span></div><a class="btn ghost" href="#autopsy">Free denial autopsy</a></nav>
+
+<div class="hero">
+<span class="tag">For Indian RCM teams working US denials</span>
+<h1>Put a senior denial expert in every agent's queue.</h1>
+<p>Themis reads each denied claim, explains why it was denied, recommends the fix, and drafts the appeal or corrected claim for your agent to approve. Your agents work more denials and win more of them.</p>
+<p><a class="btn" href="#autopsy">Get a free denial autopsy</a></p>
+</div>
+
+<section>
+<h2>From denial code to money recovered</h2>
+<div class="steps">
+<div class="step"><small>1 · EXPLAIN</small><b>Why was it denied?</b>Reads the 835, the CARC/RARC codes and the payer's policy, and gives the root cause in plain English, with the source it relied on.</div>
+<div class="step"><small>2 · ACT</small><b>What should we do?</b>Recommends the action (correct, appeal, send records, call, bill another payer) and drafts it. Your agent reviews and approves. Themis never submits on its own.</div>
+<div class="step"><small>3 · TRACK & LEARN</small><b>Did we get paid?</b>Ranks the queue by dollars at stake and deadline, follows each claim until it's paid, and learns from every outcome.</div>
+</div>
+</section>
+
+<section>
+<h2>The problem is getting bigger</h2>
+<div class="facts">
+<!-- Sources checked 11 Dec 2026. -->
+<div class="fact"><strong>11.6%</strong>average initial denial rate for providers in 2025, up from 11.4% in 2024<br><small>Source: Kodiak Solutions data via <a href="https://www.techtarget.com/revcyclemanagement/news/366641065/Hospitals-lost-over-48B-from-claims-denials-uncollected-bills" rel="noopener">TechTarget</a></small></div>
+<div class="fact"><strong>$48.4B</strong>earned revenue hospitals never collected in 2025, mostly from denials and unpaid balances<br><small>Source: Kodiak Solutions data via <a href="https://www.fiercehealthcare.com/finance/despite-better-cash-flow-providers-missed-out-more-revenue-2025-due-increased-payer-denials" rel="noopener">Fierce Healthcare</a></small></div>
+<div class="fact"><strong>$25–$118</strong>cost per denied claim: about $25 to rework it, up to $118 to formally appeal it<br><small>Sources: <a href="https://www.mgma.com/mgma-stats/6-keys-to-addressing-denials-in-your-medical-practice-s-revenue-cycle" rel="noopener">MGMA</a>; <a href="https://beckershospitalreview.com/academic-medical-center/finance-academic-medical-center/take-on-denials-before-you-bill-roi-starts-upstream" rel="noopener">Becker's</a></small></div>
+</div>
+</section>
+
+<section>
+<h2>Built for how your team works</h2>
+<ul class="check">
+<li>Works from the 835s and exports you already have. No new PMS, no EHR integration to start.</li>
+<li>A human approves every outbound action. Every recommendation shows its citation.</li>
+<li>Deadlines and code checks run as fixed rules, not AI guesses.</li>
+<li>Designed for HIPAA: we work only with de-identified data until a subcontractor BAA is signed and our encrypted, audit-logged environment is live.</li>
+<li>Priced per seat in rupees, with an optional share of the extra money recovered.</li>
+</ul>
+</section>
+
+<section id="autopsy">
+<div class="box">
+<h2>Free denial autopsy</h2>
+<p>Send us about 200 old denied claims with outcomes, de-identified and under an NDA. Within 48 hours we return the root causes, the dollars that look recoverable, and five sample appeals drafted from your own cases. Then we walk your ops head through it, including where we were wrong.</p>
+<p>We're an early-stage company from Mohali, and the autopsy is how we earn our first results. We don't have customer numbers to show you yet, and we won't make them up.</p>
+<p><a class="btn" href="tel:+917009405072">Call Piyush: +91 70094 05072</a> <a class="btn ghost" href="mailto:contact.piyushprajapati@gmail.com?subject=Free%20denial%20autopsy">Email Piyush</a></p>
+</div>
+</section>
+
+<footer>© 2026 Themis · Mohali, Punjab · We accept de-identified data only until a BAA is signed.</footer>
+</div>
+</body>
+</html>
