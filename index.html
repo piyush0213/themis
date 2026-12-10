@@ -7,242 +7,265 @@
 <meta name="description" content="Themis explains every denied US insurance claim, recommends the fix and drafts the appeal for your agent to approve. Built in Mohali for Indian RCM teams. Free denial autopsy.">
 <meta property="og:title" content="Themis — Every denial has a reason. Themis finds it.">
 <meta property="og:description" content="AI copilot for Indian RCM teams working US denials. Human-approved, cited, de-identified data only until a BAA is signed.">
-<meta name="theme-color" content="#05050b">
+<meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<canvas id="field" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor-glow" aria-hidden="true"></div>
+<canvas id="dots" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
 
 <div class="sysbar mono">
-  <span>THEMIS // DENIAL INTELLIGENCE</span>
-  <span class="dot-live">● TAKING FIRST PILOT PARTNERS</span>
-  <span class="hide-sm">MOHALI, PUNJAB → US PAYERS</span>
+  <span>THEMIS — DENIAL INTELLIGENCE</span>
+  <span><i class="pip"></i>TAKING FIRST PILOT PARTNERS</span>
+  <span class="hide-sm" id="clock">MOHALI · IST</span>
 </div>
 
 <header class="nav">
   <a href="#top" class="logo" aria-label="Themis home">
-    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee6c5"/><stop offset="1" stop-color="#8b6cff"/></linearGradient></defs><path d="M16 3v26M6 9h20M6 9l-4 9h8zM26 9l-4 9h8z" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 29h10" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/></svg>
-    <span>THEMIS</span>
+    <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 4v23M6 9.5h20M6 9.5l-3.6 7.8h7.2zM26 9.5l-3.6 7.8h7.2zM11 27h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="4.5" r="2.2" fill="#ff4f00"/></svg>
+    <span>Themis</span>
   </a>
   <nav class="links">
-    <a href="#demo">Demo</a>
-    <a href="#how">How it works</a>
-    <a href="#trust">Trust</a>
-    <a href="#autopsy">Free autopsy</a>
-    <a href="#faq">FAQ</a>
+    <a href="#demo"><em>01</em>Demo</a>
+    <a href="#how"><em>02</em>How it works</a>
+    <a href="#trust"><em>03</em>Trust</a>
+    <a href="#autopsy"><em>04</em>Free autopsy</a>
+    <a href="#faq"><em>05</em>FAQ</a>
   </nav>
-  <a class="btn btn-sm magnetic" href="#autopsy"><span>Get a free autopsy</span></a>
+  <a class="btn btn-sm" href="#autopsy"><span>Free autopsy</span><b aria-hidden="true">↗</b></a>
 </header>
 
 <main id="top">
 
 <!-- HERO -->
 <section class="hero">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <p class="eyebrow mono reveal">FOR INDIAN RCM TEAMS WORKING US DENIALS</p>
-  <h1 class="display">
-    <span class="line"><span class="decrypt" data-text="EVERY DENIAL">EVERY DENIAL</span></span>
-    <span class="line"><span class="decrypt" data-text="HAS A REASON.">HAS A REASON.</span></span>
-    <span class="line grad-text">Themis finds it.</span>
-  </h1>
-  <p class="lede reveal">Themis reads each denied claim, explains why it was denied, recommends the fix and drafts the appeal or corrected claim. <strong>Your agent reviews and approves every action.</strong> Your team works more denials and wins more of them.</p>
-  <div class="cta-row reveal">
-    <a class="btn magnetic" href="#autopsy"><span>Get a free denial autopsy</span><b aria-hidden="true">→</b></a>
-    <a class="btn btn-ghost magnetic" href="#demo"><span>Watch it work</span></a>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow mono reveal"><span class="tag">FOR INDIAN RCM TEAMS</span> WORKING US DENIALS</p>
+      <h1 class="display">
+        <span class="line"><span class="decrypt" data-text="EVERY DENIAL">EVERY DENIAL</span></span>
+        <span class="line"><span class="decrypt" data-text="HAS A REASON.">HAS A REASON.</span></span>
+        <span class="line serif">Themis <span class="underline">finds it.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17 C 60 5, 120 5, 170 13 S 260 22, 297 7"/></svg></span></span>
+      </h1>
+      <p class="lede reveal">Themis reads each denied claim, explains why it was denied, recommends the fix and drafts the appeal or corrected claim. <strong>Your agent reviews and approves every action.</strong></p>
+      <div class="cta-row reveal">
+        <a class="btn magnetic" href="#autopsy"><span>Get a free denial autopsy</span><b aria-hidden="true">→</b></a>
+        <a class="btn btn-line magnetic" href="#demo"><span>Watch it work</span></a>
+      </div>
+    </div>
+
+    <div class="ticket-wrap reveal" aria-label="Example: a denied claim turned into a paid claim (synthetic)">
+      <div class="ticket">
+        <div class="t-head mono"><span>CLAIM SYN-10482</span><span>SYNTHETIC</span></div>
+        <dl class="mono">
+          <div><dt>CPT</dt><dd>72148 · MRI lumbar</dd></div>
+          <div><dt>BILLED</dt><dd>$1,850.00</dd></div>
+          <div><dt>CARC</dt><dd>CO-197</dd></div>
+          <div><dt>CAUSE</dt><dd class="typed" data-text="Prior auth missing">—</dd></div>
+          <div><dt>ACTION</dt><dd class="typed" data-text="Retro-auth + appeal">—</dd></div>
+          <div><dt>APPROVED</dt><dd class="typed" data-text="Agent ✓">—</dd></div>
+        </dl>
+        <div class="barcode" aria-hidden="true"></div>
+        <div class="stamp denied" aria-hidden="true">DENIED</div>
+        <div class="stamp paid" aria-hidden="true">PAID</div>
+      </div>
+      <p class="mono tiny">↑ ILLUSTRATION · NOT A REAL CLAIM</p>
+    </div>
   </div>
+
   <ul class="hero-chips mono reveal">
-    <li>✓ Human approves every action</li>
-    <li>✓ Every answer cites its source</li>
-    <li>✓ De-identified data only until a BAA is signed</li>
+    <li><b>●</b> Human approves every action</li>
+    <li><b>●</b> Every answer cites its source</li>
+    <li><b>●</b> De-identified data only until a BAA is signed</li>
   </ul>
-  <a class="scroll-cue mono" href="#codes" aria-label="Scroll down">SCROLL<span></span></a>
 </section>
 
 <!-- CODE MARQUEE -->
-<section id="codes" class="marquee-wrap" aria-label="Common denial codes Themis explains">
+<section class="marquee-wrap" aria-label="Common denial codes Themis explains">
   <div class="marquee mono">
     <div class="track">
-      <span><b>CO-16</b> Claim lacks information</span><span><b>CO-197</b> Precertification / authorization absent</span><span><b>CO-50</b> Not deemed medically necessary</span><span><b>CO-29</b> Time limit for filing expired</span><span><b>CO-18</b> Duplicate claim</span><span><b>CO-22</b> May be covered by another payer</span><span><b>CO-4</b> Modifier inconsistent with procedure</span><span><b>CO-11</b> Diagnosis inconsistent with procedure</span><span><b>CO-27</b> Expenses after coverage terminated</span><span><b>CO-97</b> Bundled into another service</span>
+      <span><b>CO-16</b> Claim lacks information</span><span><b>CO-197</b> Authorization absent</span><span><b>CO-50</b> Not medically necessary</span><span><b>CO-29</b> Filing limit expired</span><span><b>CO-18</b> Duplicate claim</span><span><b>CO-22</b> Another payer may cover</span><span><b>CO-4</b> Modifier inconsistent</span><span><b>CO-11</b> Diagnosis inconsistent</span><span><b>CO-27</b> Coverage terminated</span><span><b>CO-97</b> Bundled service</span>
     </div>
     <div class="track" aria-hidden="true">
-      <span><b>CO-16</b> Claim lacks information</span><span><b>CO-197</b> Precertification / authorization absent</span><span><b>CO-50</b> Not deemed medically necessary</span><span><b>CO-29</b> Time limit for filing expired</span><span><b>CO-18</b> Duplicate claim</span><span><b>CO-22</b> May be covered by another payer</span><span><b>CO-4</b> Modifier inconsistent with procedure</span><span><b>CO-11</b> Diagnosis inconsistent with procedure</span><span><b>CO-27</b> Expenses after coverage terminated</span><span><b>CO-97</b> Bundled into another service</span>
-    </div>
-  </div>
-</section>
-
-<!-- DEMO -->
-<section id="demo" class="section">
-  <div class="sec-head">
-    <p class="eyebrow mono reveal">01 / LIVE DEMO</p>
-    <h2 class="reveal">From a cryptic denial code<br>to a <span class="grad-text">ready-to-approve fix</span>.</h2>
-    <p class="sub reveal">Pick a denial. Watch Themis work through it the way a senior analyst would.</p>
-  </div>
-  <div class="demo reveal">
-    <div class="demo-tabs mono" role="tablist">
-      <button role="tab" aria-selected="true" data-s="0">CO-197 · Auth</button>
-      <button role="tab" aria-selected="false" data-s="1">CO-16 · Missing info</button>
-      <button role="tab" aria-selected="false" data-s="2">CO-29 · Timely filing</button>
-    </div>
-    <div class="terminal">
-      <div class="term-top mono"><i></i><i></i><i></i><span>themis · denial-explainer</span><em>SYNTHETIC EXAMPLE</em></div>
-      <pre class="term-body mono" id="term" aria-live="polite"></pre>
-      <div class="term-foot">
-        <button class="btn btn-sm approve" id="approve" disabled><span>Agent approves ✓</span></button>
-        <span class="mono muted" id="term-status">Nothing is sent until a person clicks approve.</span>
-      </div>
+      <span><b>CO-16</b> Claim lacks information</span><span><b>CO-197</b> Authorization absent</span><span><b>CO-50</b> Not medically necessary</span><span><b>CO-29</b> Filing limit expired</span><span><b>CO-18</b> Duplicate claim</span><span><b>CO-22</b> Another payer may cover</span><span><b>CO-4</b> Modifier inconsistent</span><span><b>CO-11</b> Diagnosis inconsistent</span><span><b>CO-27</b> Coverage terminated</span><span><b>CO-97</b> Bundled service</span>
     </div>
   </div>
 </section>
 
 <!-- PROBLEM / STATS -->
 <section class="section">
-  <div class="sec-head">
-    <p class="eyebrow mono reveal">02 / THE PROBLEM</p>
-    <h2 class="reveal">Denials are rising.<br>Rework is expensive.</h2>
+  <div class="sec-head split">
+    <p class="eyebrow mono reveal">(00) THE PROBLEM</p>
+    <h2 class="reveal">Denials are rising. <span class="serif">Rework is expensive.</span></h2>
   </div>
   <div class="stats">
-    <article class="stat spot reveal">
-      <div class="num"><span class="count" data-to="11.6" data-dec="1">0</span>%</div>
+    <article class="stat reveal">
+      <div class="num"><span class="count" data-to="11.6" data-dec="1">0</span><sup>%</sup></div>
       <p>average initial denial rate for providers in 2025, up from 11.4% in 2024</p>
-      <a class="src mono" href="https://www.techtarget.com/revcyclemanagement/news/366641065/Hospitals-lost-over-48B-from-claims-denials-uncollected-bills" target="_blank" rel="noopener">SOURCE · KODIAK DATA VIA TECHTARGET ↗</a>
+      <a class="src mono" href="https://www.techtarget.com/revcyclemanagement/news/366641065/Hospitals-lost-over-48B-from-claims-denials-uncollected-bills" target="_blank" rel="noopener">KODIAK DATA VIA TECHTARGET ↗</a>
     </article>
-    <article class="stat spot reveal">
-      <div class="num">$<span class="count" data-to="48.4" data-dec="1">0</span>B</div>
+    <article class="stat reveal">
+      <div class="num"><sup>$</sup><span class="count" data-to="48.4" data-dec="1">0</span><sup>B</sup></div>
       <p>earned revenue US hospitals never collected in 2025, mostly from denials and unpaid balances</p>
-      <a class="src mono" href="https://www.fiercehealthcare.com/finance/despite-better-cash-flow-providers-missed-out-more-revenue-2025-due-increased-payer-denials" target="_blank" rel="noopener">SOURCE · KODIAK DATA VIA FIERCE HEALTHCARE ↗</a>
+      <a class="src mono" href="https://www.fiercehealthcare.com/finance/despite-better-cash-flow-providers-missed-out-more-revenue-2025-due-increased-payer-denials" target="_blank" rel="noopener">KODIAK DATA VIA FIERCE HEALTHCARE ↗</a>
     </article>
-    <article class="stat spot reveal">
-      <div class="num">$<span class="count" data-to="25">0</span>–$<span class="count" data-to="118">0</span></div>
+    <article class="stat reveal">
+      <div class="num"><sup>$</sup><span class="count" data-to="25">0</span>–<span class="count" data-to="118">0</span></div>
       <p>cost per denied claim: about $25 to rework it, up to $118 to formally appeal it</p>
       <span class="src mono"><a href="https://www.mgma.com/mgma-stats/6-keys-to-addressing-denials-in-your-medical-practice-s-revenue-cycle" target="_blank" rel="noopener">MGMA ↗</a> · <a href="https://beckershospitalreview.com/academic-medical-center/finance-academic-medical-center/take-on-denials-before-you-bill-roi-starts-upstream" target="_blank" rel="noopener">BECKER'S ↗</a></span>
     </article>
   </div>
-  <p class="note mono reveal">Figures are from third-party US industry sources, checked 11 Dec 2026. They are not Themis results.</p>
+  <p class="note mono reveal">Third-party US industry figures, checked 11 Dec 2026. Not Themis results.</p>
+</section>
+
+<!-- DEMO (dark) -->
+<section id="demo" class="dark">
+  <div class="section">
+    <div class="sec-head split">
+      <p class="eyebrow mono reveal">(01) LIVE DEMO</p>
+      <h2 class="reveal">From a cryptic code to a <span class="serif accent">ready-to-approve fix.</span></h2>
+    </div>
+    <div class="demo reveal">
+      <div class="demo-tabs mono" role="tablist">
+        <button role="tab" aria-selected="true" data-s="0">CO-197 · AUTH</button>
+        <button role="tab" aria-selected="false" data-s="1">CO-16 · MISSING INFO</button>
+        <button role="tab" aria-selected="false" data-s="2">CO-29 · TIMELY FILING</button>
+      </div>
+      <div class="terminal">
+        <div class="term-top mono"><span>themis / denial-explainer</span><em>SYNTHETIC EXAMPLE</em></div>
+        <pre class="term-body mono" id="term" aria-live="polite"></pre>
+        <div class="term-foot">
+          <button class="btn btn-sm btn-invert" id="approve" disabled><span>Agent approves ✓</span></button>
+          <span class="mono dim" id="term-status">Nothing is sent until a person clicks approve.</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- HOW -->
 <section id="how" class="section">
-  <div class="sec-head">
-    <p class="eyebrow mono reveal">03 / HOW IT WORKS</p>
-    <h2 class="reveal">Explain. Act. <span class="grad-text">Learn.</span></h2>
+  <div class="sec-head split">
+    <p class="eyebrow mono reveal">(02) HOW IT WORKS</p>
+    <h2 class="reveal">Explain. Act. <span class="serif">Learn.</span></h2>
   </div>
   <div class="cards">
-    <article class="card spot tilt reveal">
-      <span class="idx mono">01</span><span class="glyph" aria-hidden="true">◎</span>
-      <h3>EXPLAIN</h3>
+    <article class="card reveal">
+      <div class="card-top mono"><span>01</span><span>EXPLAIN</span></div>
+      <h3>Why was it <span class="serif">denied?</span></h3>
       <p>Reads the 835 remittance, the CARC/RARC codes and the payer's rules. Gives the root cause in plain English, with the source it relied on.</p>
     </article>
-    <article class="card spot tilt reveal">
-      <span class="idx mono">02</span><span class="glyph" aria-hidden="true">✦</span>
-      <h3>ACT</h3>
+    <article class="card reveal">
+      <div class="card-top mono"><span>02</span><span>ACT</span></div>
+      <h3>What do we <span class="serif">do?</span></h3>
       <p>Recommends the action — correct, appeal, send records, call, or bill another payer — and drafts it. Your agent edits and approves. Themis never submits on its own.</p>
     </article>
-    <article class="card spot tilt reveal">
-      <span class="idx mono">03</span><span class="glyph" aria-hidden="true">⌁</span>
-      <h3>TRACK &amp; LEARN</h3>
+    <article class="card reveal">
+      <div class="card-top mono"><span>03</span><span>TRACK &amp; LEARN</span></div>
+      <h3>Did we get <span class="serif">paid?</span></h3>
       <p>Ranks the queue by dollars at stake and deadline, follows each claim until it's paid, and learns from every win and loss.</p>
     </article>
   </div>
-  <div class="flow reveal" aria-hidden="true">
-    <span class="mono">835 / CSV</span><i></i><span class="mono">ROOT CAUSE</span><i></i><span class="mono">DRAFT</span><i></i><span class="mono">HUMAN ✓</span><i></i><span class="mono">PAID</span>
+  <div class="flow mono reveal" aria-hidden="true">
+    <span>835 / CSV</span><i></i><span>ROOT CAUSE</span><i></i><span>DRAFT</span><i></i><span>HUMAN ✓</span><i></i><span class="hot">PAID</span>
   </div>
 </section>
 
 <!-- TRUST -->
 <section id="trust" class="section">
-  <div class="sec-head">
-    <p class="eyebrow mono reveal">04 / TRUST</p>
-    <h2 class="reveal">Built so you can say yes<br>to your compliance team.</h2>
+  <div class="sec-head split">
+    <p class="eyebrow mono reveal">(03) TRUST</p>
+    <h2 class="reveal">Built so you can say yes to your <span class="serif">compliance team.</span></h2>
   </div>
   <div class="trust-grid">
-    <div class="never reveal">
+    <div class="panel reveal">
       <h3 class="mono">THEMIS WILL NEVER</h3>
-      <ul>
+      <ul class="never">
         <li><b>✕</b>Send anything to a payer, clearinghouse or patient without a person clicking approve.</li>
         <li><b>✕</b>Touch real patient data before a BAA is signed. Until then: de-identified data only.</li>
         <li><b>✕</b>Guess a payer deadline. Unknown rules show "confirm with payer".</li>
         <li><b>✕</b>Give a recommendation without showing where it came from.</li>
       </ul>
-      <p class="muted small">Deadlines and code checks run as fixed rules in code, not AI guesses.</p>
+      <p class="dim small">Deadlines and code checks run as fixed rules in code, not AI guesses.</p>
     </div>
-    <div class="roadmap reveal">
+    <div class="panel reveal">
       <h3 class="mono">COMPLIANCE STATUS — HONESTLY</h3>
-      <ol>
-        <li class="done"><span>In place</span>De-identified-only data policy and mutual NDA template</li>
-        <li class="done"><span>In place</span>Human approval step and audit log in the prototype</li>
-        <li><span>Planned</span>AWS Business Associate Addendum (BAA)</li>
-        <li><span>Planned</span>Subcontractor BAA with each vendor partner</li>
-        <li><span>Planned</span>Encrypted, audit-logged production environment</li>
+      <ol class="roadmap">
+        <li class="done"><span>IN PLACE</span>De-identified-only data policy and mutual NDA template</li>
+        <li class="done"><span>IN PLACE</span>Human approval step and audit log in the prototype</li>
+        <li><span>PLANNED</span>AWS Business Associate Addendum (BAA)</li>
+        <li><span>PLANNED</span>Subcontractor BAA with each vendor partner</li>
+        <li><span>PLANNED</span>Encrypted, audit-logged production environment</li>
       </ol>
-      <p class="muted small">We will tell you exactly which stage we are at before any data moves.</p>
+      <p class="dim small">We will tell you exactly which stage we are at before any data moves.</p>
     </div>
   </div>
 </section>
 
-<!-- AUTOPSY -->
-<section id="autopsy" class="section">
-  <div class="offer spot reveal">
+<!-- AUTOPSY (accent block) -->
+<section id="autopsy" class="orange">
+  <div class="section offer">
     <div class="offer-left">
-      <p class="eyebrow mono">05 / FREE DENIAL AUTOPSY</p>
-      <h2>Send us 200 old denials.<br><span class="grad-text">We'll show you the money.</span></h2>
-      <p class="sub">No cost, no commitment. If we don't find anything worth your time, we'll say so.</p>
-      <div class="cta-row">
-        <a class="btn magnetic" href="tel:+917009405072"><span>Call Piyush · +91 70094 05072</span></a>
-        <a class="btn btn-ghost magnetic" href="sample-autopsy.html" target="_blank" rel="noopener"><span>See a sample report ↗</span></a>
+      <p class="eyebrow mono reveal">(04) FREE DENIAL AUTOPSY</p>
+      <h2 class="reveal">Send us 200 old denials. <span class="serif">We'll show you the money.</span></h2>
+      <p class="sub reveal">No cost, no commitment. If we don't find anything worth your time, we'll say so.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-black magnetic" href="tel:+917009405072"><span>Call Piyush · +91 70094 05072</span></a>
+        <a class="btn btn-line-dark magnetic" href="sample-autopsy.html" target="_blank" rel="noopener"><span>See a sample report ↗</span></a>
       </div>
-      <p class="muted small mono">Sample report uses synthetic data. It shows the format only.</p>
+      <p class="mono tiny reveal">SAMPLE REPORT USES SYNTHETIC DATA. IT SHOWS THE FORMAT ONLY.</p>
     </div>
     <ol class="steps">
-      <li><b class="mono">01</b><div><h4>Sign a mutual NDA</h4><p>Short, standard, both sides protected.</p></div></li>
-      <li><b class="mono">02</b><div><h4>Share ~200 de-identified denials</h4><p>Codes, amounts, payer, outcome. Day-gaps instead of dates. No names, no IDs.</p></div></li>
-      <li><b class="mono">03</b><div><h4>Get the report in 48 hours</h4><p>Root causes, recoverable dollars, and 5 sample appeals drafted from your own cases.</p></div></li>
-      <li><b class="mono">04</b><div><h4>Walk through it with your ops head</h4><p>Including where we were wrong.</p></div></li>
+      <li class="reveal"><b class="mono">01</b><div><h4>Sign a mutual NDA</h4><p>Short, standard, both sides protected.</p></div></li>
+      <li class="reveal"><b class="mono">02</b><div><h4>Share ~200 de-identified denials</h4><p>Codes, amounts, payer, outcome. Day-gaps instead of dates. No names, no IDs.</p></div></li>
+      <li class="reveal"><b class="mono">03</b><div><h4>Get the report in 48 hours</h4><p>Root causes, recoverable dollars, and 5 sample appeals drafted from your own cases.</p></div></li>
+      <li class="reveal"><b class="mono">04</b><div><h4>Walk through it with your ops head</h4><p>Including where we were wrong.</p></div></li>
     </ol>
   </div>
 </section>
 
 <!-- FOUNDER -->
-<section class="section founder-wrap">
+<section class="section">
   <div class="founder reveal">
-    <div class="avatar mono" aria-hidden="true">PP</div>
+    <div class="avatar" aria-hidden="true">P<span>P</span></div>
     <div>
       <p class="eyebrow mono">WHO'S BEHIND THIS</p>
-      <h3>Piyush Prajapati, founder</h3>
+      <h3>Piyush Prajapati, <span class="serif">founder.</span></h3>
       <p>Themis is an early-stage company from Mohali, built next door to the RCM teams it serves. We don't have customer numbers to show you yet, and we won't make them up. The free autopsy is how we earn our first results — on your data, in front of your team.</p>
-      <p class="mono small contact"><a href="mailto:contact.piyushprajapati@gmail.com?subject=Themis%20-%20free%20denial%20autopsy">contact.piyushprajapati@gmail.com</a> · <a href="tel:+917009405072">+91 70094 05072</a></p>
+      <p class="mono small contact"><a href="mailto:contact.piyushprajapati@gmail.com?subject=Themis%20-%20free%20denial%20autopsy">contact.piyushprajapati@gmail.com</a> <span>/</span> <a href="tel:+917009405072">+91 70094 05072</a></p>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
 <section id="faq" class="section">
-  <div class="sec-head">
-    <p class="eyebrow mono reveal">06 / FAQ</p>
-    <h2 class="reveal">Straight answers.</h2>
+  <div class="sec-head split">
+    <p class="eyebrow mono reveal">(05) FAQ</p>
+    <h2 class="reveal">Straight <span class="serif">answers.</span></h2>
   </div>
   <div class="faq">
-    <details class="reveal"><summary>Does Themis replace my AR team?</summary><p>No. It does the research and the first draft so each agent can work more denials. A person approves every action that leaves your building.</p></details>
-    <details class="reveal"><summary>Is my data safe?</summary><p>Until a BAA is signed we only accept de-identified data under a mutual NDA — no patient names, member IDs or dates of service. We tell you our exact compliance stage before anything moves.</p></details>
-    <details class="reveal"><summary>What data do you need?</summary><p>The 835 remittance files or a denial export you already have (CSV works). No new PMS and no EHR integration to start.</p></details>
-    <details class="reveal"><summary>How is it priced?</summary><p>Per agent seat per month in rupees, with an optional share of the extra money recovered. Pilot terms are agreed on a call.</p></details>
-    <details class="reveal"><summary>How accurate is it?</summary><p>We don't have real-world accuracy numbers yet, and we won't quote invented ones. The autopsy measures it on your own historical denials, where the outcomes are already known.</p></details>
+    <details class="reveal"><summary><em class="mono">Q1</em>Does Themis replace my AR team?</summary><p>No. It does the research and the first draft so each agent can work more denials. A person approves every action that leaves your building.</p></details>
+    <details class="reveal"><summary><em class="mono">Q2</em>Is my data safe?</summary><p>Until a BAA is signed we only accept de-identified data under a mutual NDA — no patient names, member IDs or dates of service. We tell you our exact compliance stage before anything moves.</p></details>
+    <details class="reveal"><summary><em class="mono">Q3</em>What data do you need?</summary><p>The 835 remittance files or a denial export you already have (CSV works). No new PMS and no EHR integration to start.</p></details>
+    <details class="reveal"><summary><em class="mono">Q4</em>How is it priced?</summary><p>Per agent seat per month in rupees, with an optional share of the extra money recovered. Pilot terms are agreed on a call.</p></details>
+    <details class="reveal"><summary><em class="mono">Q5</em>How accurate is it?</summary><p>We don't have real-world accuracy numbers yet, and we won't quote invented ones. The autopsy measures it on your own historical denials, where the outcomes are already known.</p></details>
   </div>
 </section>
 
-<!-- FINAL CTA -->
-<section class="final">
-  <h2 class="display-2 reveal">HAVE OLD DENIALS?<br><span class="grad-text">LET'S FIND THE MONEY.</span></h2>
+<!-- FINAL CTA (dark) -->
+<section class="dark final">
+  <p class="eyebrow mono reveal">(06) LET'S TALK</p>
+  <h2 class="mega reveal">Have old denials?<br><span class="serif accent">Let's find the money.</span></h2>
   <div class="cta-row center reveal">
-    <a class="btn magnetic" href="tel:+917009405072"><span>Call +91 70094 05072</span></a>
-    <a class="btn btn-ghost magnetic" href="mailto:contact.piyushprajapati@gmail.com?subject=Themis%20-%20free%20denial%20autopsy"><span>Email Piyush</span></a>
+    <a class="btn btn-invert magnetic" href="tel:+917009405072"><span>Call +91 70094 05072</span></a>
+    <a class="btn btn-line-light magnetic" href="mailto:contact.piyushprajapati@gmail.com?subject=Themis%20-%20free%20denial%20autopsy"><span>Email Piyush</span></a>
   </div>
+  <div class="bigword" aria-hidden="true">THEMIS</div>
 </section>
 
 </main>
@@ -250,7 +273,7 @@
 <footer class="foot mono">
   <span>© 2026 THEMIS · MOHALI, PUNJAB</span>
   <span>DE-IDENTIFIED DATA ONLY UNTIL A BAA IS SIGNED</span>
-  <span>CARC/RARC descriptions are summaries; see X12 for official text.</span>
+  <span>CARC/RARC TEXT ABRIDGED · SEE X12 FOR OFFICIAL WORDING</span>
 </footer>
 
 <script src="app.js" defer></script>

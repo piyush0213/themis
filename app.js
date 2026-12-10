@@ -4,61 +4,57 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* ---------- particle "claims network" background ---------- */
-  const cv = $('#field'), ctx = cv.getContext('2d');
-  let W, H, DPR, pts = [], mouse = { x: -9999, y: -9999 };
-  const COLORS = ['46,230,197', '58,212,255', '139,108,255'];
-  function size() {
-    DPR = Math.min(devicePixelRatio || 1, 2);
-    W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
-    const n = Math.min(110, Math.floor(innerWidth * innerHeight / 14000));
-    pts = Array.from({ length: n }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - .5) * .25 * DPR, vy: (Math.random() - .5) * .25 * DPR,
-      r: (Math.random() * 1.4 + .5) * DPR, c: COLORS[Math.floor(Math.random() * 3)]
-    }));
-  }
+  /* ---------- dot-matrix background (reacts to cursor) ---------- */
+  const cv = $('#dots'), ctx = cv.getContext('2d');
+  let W, H, DPR, mx = -9999, my = -9999, tmx = -9999, tmy = -9999, dirty = true;
+  const GAP = 26;
+  function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR; dirty = true; }
   function draw() {
-    ctx.clearRect(0, 0, W, H);
-    const L = 130 * DPR, M = 180 * DPR;
-    for (let i = 0; i < pts.length; i++) {
-      const p = pts[i];
-      const dxm = p.x - mouse.x, dym = p.y - mouse.y, dm = Math.hypot(dxm, dym);
-      if (dm < M) { p.vx += dxm / dm * .02; p.vy += dym / dm * .02; }
-      p.vx *= .99; p.vy *= .99;
-      if (Math.abs(p.vx) < .05 * DPR) p.vx += (Math.random() - .5) * .02;
-      if (Math.abs(p.vy) < .05 * DPR) p.vy += (Math.random() - .5) * .02;
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > W) p.vx *= -1;
-      if (p.y < 0 || p.y > H) p.vy *= -1;
-      for (let j = i + 1; j < pts.length; j++) {
-        const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-        if (d < L) {
-          ctx.strokeStyle = `rgba(${p.c},${(1 - d / L) * .22})`;
-          ctx.lineWidth = DPR * .6;
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-        }
+    mx += (tmx - mx) * .14; my += (tmy - my) * .14;
+    if (dirty || Math.abs(tmx - mx) > .5 || Math.abs(tmy - my) > .5) {
+      ctx.clearRect(0, 0, W, H);
+      const g = GAP * DPR, R = 150 * DPR;
+      for (let y = g / 2; y < H; y += g) for (let x = g / 2; x < W; x += g) {
+        const d = Math.hypot(x - mx * DPR, y - my * DPR), k = Math.max(0, 1 - d / R);
+        if (k > 0) { ctx.fillStyle = `rgba(255,79,0,${.25 + k * .75})`; ctx.beginPath(); ctx.arc(x, y, (1 + k * 2.6) * DPR, 0, 6.283); ctx.fill(); }
+        else { ctx.fillStyle = 'rgba(11,11,11,.13)'; ctx.fillRect(x - .7 * DPR, y - .7 * DPR, 1.4 * DPR, 1.4 * DPR); }
       }
-      ctx.fillStyle = `rgba(${p.c},.85)`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      dirty = false;
     }
-    if (!reduce) requestAnimationFrame(draw);
+    requestAnimationFrame(draw);
   }
   size(); draw();
   addEventListener('resize', size);
 
-  /* ---------- cursor glow, scroll progress ---------- */
-  const glow = $('.cursor-glow'), bar = $('.progress');
+  /* ---------- cursor, progress, clock ---------- */
+  const cur = $('.cursor'), bar = $('.progress');
   addEventListener('pointermove', e => {
-    mouse.x = e.clientX * DPR; mouse.y = e.clientY * DPR;
-    if (fine) glow.style.transform = `translate(${e.clientX - 260}px,${e.clientY - 260}px)`;
+    tmx = e.clientX; tmy = e.clientY; if (reduce) { mx = tmx; my = tmy; }
+    cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px';
   }, { passive: true });
-  if (!fine) glow.style.display = 'none';
+  document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button,summary')));
   addEventListener('scroll', () => {
     const h = document.documentElement;
     bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
   }, { passive: true });
+  const clock = $('#clock');
+  const tickClock = () => { clock.textContent = 'MOHALI · ' + new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' IST'; };
+  tickClock(); setInterval(tickClock, 1000);
 
+  /* ---------- claim ticket: DENIED -> PAID ---------- */
+  const typed = $$('.ticket .typed'), sDen = $('.stamp.denied'), sPaid = $('.stamp.paid');
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  async function ticket() {
+    if (reduce) { typed.forEach(el => el.textContent = el.dataset.text); sPaid.classList.add('on'); return; }
+    for (;;) {
+      typed.forEach(el => el.textContent = '—'); sDen.className = 'stamp denied'; sPaid.className = 'stamp paid';
+      await pause(900); sDen.classList.add('on'); await pause(900);
+      for (const el of typed) { const s = el.dataset.text; for (let i = 1; i <= s.length; i++) { el.textContent = s.slice(0, i); await pause(38); } await pause(260); }
+      sDen.classList.add('struck'); await pause(550); sPaid.classList.add('on');
+      await pause(4200);
+    }
+  }
+  ticket();
   /* ---------- decrypt headline ---------- */
   const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*<>/';
   function decrypt(el, delay) {
@@ -73,7 +69,7 @@
   $$('.decrypt').forEach((el, i) => decrypt(el, 250 + i * 380));
 
   /* ---------- split headings into words ---------- */
-  $$('.sec-head h2, .display-2').forEach(h => {
+  $$('.sec-head h2, .mega, .offer h2').forEach(h => {
     const walk = node => [...node.childNodes].forEach(n => {
       if (n.nodeType === 3 && n.textContent.trim()) {
         const frag = document.createDocumentFragment();
@@ -108,20 +104,8 @@
     })(t0);
   }
 
-  /* ---------- spotlight, tilt, magnetic ---------- */
-  $$('.spot').forEach(el => el.addEventListener('pointermove', e => {
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--x', (e.clientX - r.left) + 'px');
-    el.style.setProperty('--y', (e.clientY - r.top) + 'px');
-  }));
+  /* ---------- magnetic buttons ---------- */
   if (fine && !reduce) {
-    $$('.tilt').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-        el.style.transform = `rotateX(${-py * 8}deg) rotateY(${px * 10}deg) translateZ(0)`;
-      });
-      el.addEventListener('pointerleave', () => el.style.transform = '');
-    });
     $$('.magnetic').forEach(el => {
       el.addEventListener('pointermove', e => {
         const r = el.getBoundingClientRect();
@@ -131,7 +115,6 @@
       el.addEventListener('pointerleave', () => { el.style.setProperty('--mx', '0px'); el.style.setProperty('--my', '0px'); });
     });
   }
-
   /* ---------- live demo terminal (synthetic data) ---------- */
   const S = [
     [
